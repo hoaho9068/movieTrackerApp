@@ -14,19 +14,28 @@ class RootScreen extends StatefulWidget {
 class _RootScreenState extends State<RootScreen> {
   int _index = 0;
 
-  static const _screens = [
-    HomeScreen(),
-    FriendsScreen(),
-    ProfileScreen(),
-  ];
+  // Rebuilding ProfileScreen with a fresh key each time it's selected forces
+  // it to reload its data, so edits made on the other tabs (movies, friends)
+  // show up immediately instead of the stale snapshot from the last visit.
+  Key _profileKey = UniqueKey();
 
   @override
   Widget build(BuildContext context) {
+    final screens = [
+      const HomeScreen(),
+      const FriendsScreen(),
+      ProfileScreen(key: _profileKey),
+    ];
     return Scaffold(
-      body: IndexedStack(index: _index, children: _screens),
+      body: IndexedStack(index: _index, children: screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
+        onDestinationSelected: (index) {
+          setState(() {
+            _index = index;
+            if (index == 2) _profileKey = UniqueKey();
+          });
+        },
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.movie_outlined),

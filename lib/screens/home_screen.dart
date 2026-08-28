@@ -83,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Movie Tracker')),
+      appBar: AppBar(),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _movies.isEmpty

@@ -15,12 +15,12 @@ class MovieTrackerApp extends StatelessWidget {
       title: 'Movie Tracker',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF6A1B9A),
+        colorSchemeSeed: const Color(0xFF0288D1),
         useMaterial3: true,
         brightness: Brightness.light,
       ),
       darkTheme: ThemeData(
-        colorSchemeSeed: const Color(0xFFCE93D8),
+        colorSchemeSeed: const Color(0xFF81D4FA),
         useMaterial3: true,
         brightness: Brightness.dark,
       ),
